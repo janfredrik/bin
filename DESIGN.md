@@ -273,6 +273,7 @@ Highlight.js tokens map onto the datasheet palette: keywords and built-ins in th
 
 ### Hierarchy
 - **Wordmark link** (34px, width 72%, tabular; 30px under 640px): `bin` and the paste code at 900 in band ink, with the host between them (`.x99.no/`) at 450 in muted band ink, so the band reads as the full link `bin.x99.no/ABCD`. On bin.x99.no, `x99` is the x99 logo (same shape as the x99 blog) in band ink, 0.76em tall.
+- **Signature** (Geist drawn as SVG paths, 15px): "Running on x99" at band right, words in muted band ink and the x99 logo in band ink. Links to x99.no in a new tab. Hidden under 640px once a paste is saved, because the link needs the width.
 - **Brand** (900, 34px, width 72%, -0.02em): the "bin" wordmark at band left; 30px on mobile.
 - **Headline** (850, clamp(30px, 4vw, 44px), width 70%, 1.05): notice titles only (password, burn, missing).
 - **Action** (850, 24px, width 72%): the label in the Create / Open cell; 22px on mobile.

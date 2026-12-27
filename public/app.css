@@ -188,6 +188,15 @@ body {
 }
 .part-id span { display: inline-block; }
 
+/* Signature: the same drawing on every x99 site. Opens in a new tab so an unsaved paste is not lost. */
+.x99-sig { flex: none; margin-left: auto; padding: 13px 20px 7px; line-height: 0; color: var(--band-ink-2); }
+.x99-sig:hover { color: var(--band-ink); }
+.x99-sig:focus-visible { outline-color: var(--band-ink); outline-offset: -4px; }
+.x99-mark { color: var(--band-ink); }
+.x99-eye { transform-box: fill-box; transform-origin: center; }
+.x99-sig:is(:hover, :focus-visible) .x99-eye { animation: blink 320ms 120ms ease-in-out; }
+@keyframes blink { 45%, 55% { transform: scaleY(0.08); } }
+
 /* ---------- meta rule ---------- */
 
 .meta {
@@ -744,6 +753,9 @@ body[data-state="loading"] .sheet::after {
   :root { --band-h: 56px; --meta-h: 30px; }
   .band { padding-left: 16px; gap: 12px; }
   .mark { font-size: 30px; }
+  .x99-sig { padding: 11px 16px 9px; }
+  /* The saved link needs the whole band on a phone */
+  .mark:has(.part:not([hidden])) + .x99-sig { display: none; }
   .meta { padding: 0 16px; }
   #meta-lines { display: none; }
   .gutter { width: 44px; padding-right: 8px; font-size: 11px; }
