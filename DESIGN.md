@@ -55,7 +55,7 @@ typography:
   brand:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "34px"
-    fontWeight: 900
+    fontWeight: 500
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 72"
@@ -240,7 +240,7 @@ A cool, near-monochrome datasheet palette: off-white paper, cool-grey ink and ru
 
 ### Primary
 - **Datasheet Blue** (`datasheet-blue`): the title band, the Create/Open cell, solid buttons, focus rings, the editor caret, the loading bar and the "ok" status square. Hovers step down to **Datasheet Blue Deep** (`datasheet-blue-deep`), which is also the resting fill of the part-number slot so it reads as a recessed plate inside the band.
-- **Band Ink** and **Band Ink Muted** (`band-ink`, `band-ink-muted`): text on blue. Muted is for the host part of the link in the wordmark (`.x99.no/`) and the key hint under the Create label.
+- **Band Ink** and **Band Ink Muted** (`band-ink`, `band-ink-muted`): text on blue. Muted is for the `:bin` suffix and the slash after the logo and the key hint under the Create label.
 
 ### Secondary
 - **Burn Orange** (`burn-orange`, dark `dark-burn`): burn-after-reading only. The checked burn box, its "On" text and note, the burn notice's top rule and icon, the gate strip's Open-and-delete cell, error text and expiring-soon notes. **Burn Tint** backs highlighted deletions in diffs.
@@ -272,8 +272,8 @@ Highlight.js tokens map onto the datasheet palette: keywords and built-ins in th
 **Character:** A condensed industrial grotesk for part numbers and values set against a plain mono for code and byte/line counts, like a printed component datasheet.
 
 ### Hierarchy
-- **Wordmark link** (34px, width 72%, tabular; 30px under 640px): `bin` and the paste code at 900 in band ink, with the host between them (`.x99.no/`) at 450 in muted band ink, so the band reads as the full link `bin.x99.no/ABCD`.
-- **Brand** (900, 34px, width 72%, -0.02em): the "bin" wordmark at band left; 30px on mobile.
+- **Logo link** (34px, width 72%, tabular; 30px under 640px): the paste code at 900 in band ink after a slash at 450 in muted band ink, so the band reads `x99:bin/ABCD`.
+- **Brand** (500, 34px, width 72%, -0.02em): the `:bin` suffix in muted band ink after the x99 mark (same shape as the x99 blog, in band ink); 30px on mobile. The favicon is the X alone, white on #222.
 - **Headline** (850, clamp(30px, 4vw, 44px), width 70%, 1.05): notice titles only (password, burn, missing).
 - **Action** (850, 24px, width 72%): the label in the Create / Open cell; 22px on mobile.
 - **Spec value** (700, 18px, width 80%): a stated fact inside a spec cell (dates, sizes, protection); 16px on mobile.
@@ -312,8 +312,8 @@ Every corner is square (0px radius) on buttons, inputs, segments, checkboxes, ce
 
 ## Components
 
-### Title band + wordmark link
-A solid blue band with only the `bin` wordmark at left while a paste is being written. When a paste has an ID, the wordmark grows into the full link: a copy button directly after `bin` holds the host (the hostname minus its leading `bin.`, then `/`) and the code. On creation the host wipes out from behind the wordmark (clip-path, 460ms), then each code character stamps in (520ms, 240ms lead, staggered 70ms, dropping from -0.4em at 1.3 scale with a 6px blur clearing), and a faint white flash fades over the button. Opening an existing link shows it without motion; reduced motion skips the animation. Hover is a 9% white wash; focus ring is band ink.
+### Title band + logo link
+A solid blue band with only the x99 mark and `:bin` at left while a paste is being written. When a paste has an ID, a copy button directly after the logo holds a slash and the code; it copies the full link. On creation the slash wipes out from behind the logo (clip-path, 460ms), then each code character stamps in (520ms, 240ms lead, staggered 70ms, dropping from -0.4em at 1.3 scale with a 6px blur clearing), and a faint white flash fades over the button. Opening an existing link shows it without motion; reduced motion skips the animation. Hover is a 9% white wash; focus ring is band ink.
 
 ### Meta rule
 A 34px line under the band with a hairline bottom rule. Facts on the left are separated by 1px x 11px rule ticks, with the language in uppercase tracked ink and the size and lines in mono. Status is on the right at 600 weight. An "ok" status carries a 7px square blue mark; a burn status is orange.
