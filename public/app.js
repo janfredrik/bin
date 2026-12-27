@@ -116,7 +116,12 @@
 
   // ---------- part number (the short code in the band) ----------
 
+  // On bin.x99.no the wordmark is the subdomain, so the link reads as one
+  // line: bin + .x99.no/ + code, with the x99 logo from the HTML. Elsewhere
+  // (local dev) plain text replaces it.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hostTail = location.host.startsWith('bin.') ? location.host.slice(3) : '';
+  if (location.host !== 'bin.x99.no') el.partHost.textContent = `${hostTail}/`;
 
   function setPart(id, animate) {
     for (const a of el.part.getAnimations({ subtree: true })) a.cancel();
@@ -126,7 +131,6 @@
       el.part.setAttribute('aria-label', 'No link yet');
       return;
     }
-    el.partHost.textContent = '/';
     for (const c of id) {
       const s = document.createElement('span');
       s.textContent = c;
@@ -137,7 +141,7 @@
     if (animate && !reduceMotion.matches) unfurl();
   }
 
-  // The slash wipes out from behind the logo, then the code stamps in.
+  // The host wipes out from behind the wordmark, then the code stamps in.
   function unfurl() {
     const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
     el.partHost.animate([
